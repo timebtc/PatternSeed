@@ -1,0 +1,133 @@
+<header>
+	<div class="header-main"><h1 class="brand">PatternSeed</h1>
+	</div>
+	<div class="header-actions">
+		<div class="language-switch" role="group" aria-label="Language / Язык">
+			<button id="langru" type="button" lang="ru" aria-label="Русский" aria-pressed="true">RU</button>
+			<button id="langen" type="button" lang="en" aria-label="English" aria-pressed="false">EN</button>
+		</div>
+		<button class="secondary" id="wipe" type="button">Очистить сеанс</button>
+	</div>
+	</header>
+<main>
+	<p id="startupStatus" class="noscript" role="status">Интерактивный режим не запущен. Если кнопки не работают, откройте файл в браузере с включённым JavaScript.</p>
+	<noscript>
+		<p class="noscript">Карта требует JavaScript. Откройте скачанный HTML в обычном браузере с включённым JavaScript.</p>
+	</noscript>
+<div class="workspace">
+		<aside class="panel left">
+			<h2 class="sr-only">Параметры генерации</h2>
+			<form id="form" autocomplete="off">
+				<div class="field">
+					<label for="password">Мастер-пароль</label>
+					<div class="password-row">
+						<div class="password">
+							<input id="password" autocorrect="off" data-lpignore="true" data-1p-ignore="true" aria-describedby="passwordHint passwordWarning" type="password" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="Введите мастер-пароль">
+							<button id="show" type="button" aria-pressed="false" aria-label="Показать мастер-пароль">
+								<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle><path class="eye-slash" d="m3 3 18 18"></path>
+								</svg>
+							</button>
+						</div>
+					</div>
+					<p class="hint" id="passwordHint">Мастер-пароль генерирует карту. Учитывайте регистр и пробелы.</p>
+					<p id="passwordWarning" role="status" aria-live="polite" aria-atomic="true"></p>
+				</div>
+			</form>
+			<div class="field length-field">
+				<div class="length-heading">
+					<span class="field-label">Длина сид-фразы</span>
+					<span class="hint" id="modeHint">11 точек + 1 автоматическое слово</span>
+				</div>
+				<div class="segments" role="group" aria-label="Длина сид-фразы">
+					<button id="mode12" class="active" aria-pressed="true">12 слов</button>
+					<button id="mode18" aria-pressed="false">18 слов</button>
+					<button id="mode24" aria-pressed="false">24 слова</button>
+				</div>
+			</div>
+		</aside>
+<section class="stage">
+			<div class="toolbar">
+				<div class="map-title">
+					<h2>Карта слов</h2>
+					<span class="map-size">64 × 32 · 2048 слов</span>
+				</div>
+				<div class="map-meta">
+					<div id="notice" role="status" aria-live="polite">
+					</div>
+				</div>
+				<div class="tools">
+					<button id="randomToggle" type="button" class="secondary" aria-expanded="false" aria-controls="randomDetails">Сгенерировать рисунок</button>
+					<span id="progress" role="status" aria-live="polite">0 из 11 ячеек</span>
+					<button id="clear" disabled>Сбросить</button>
+				</div>
+			</div>
+			<div class="random-panel" id="randomDetails" hidden>
+				<div class="random-heading">
+					<span class="field-label">Случайный рисунок</span>
+					<div class="random-controls">
+						<label for="randomWidth">Ширина<input id="randomWidth" type="number" min="1" max="64" step="1" value="8" inputmode="numeric" autocomplete="off"></label>
+						<span aria-hidden="true">×</span>
+						<label for="randomHeight">Высота<input id="randomHeight" type="number" min="1" max="32" step="1" value="8" inputmode="numeric" autocomplete="off"></label>
+						<button id="generateRandom" type="button" class="secondary" aria-describedby="randomStrength randomHint">Сгенерировать</button>
+					</div>
+				</div>
+				<p id="randomStrength" class="hint" role="status" aria-live="polite" hidden></p>
+				<p id="randomHint" class="hint">Область выбирается случайно. Максимальный размер — 64 × 32 ячейки (ширина от 1 до 64, высота от 1 до 32). После генерации рисунок можно изменить вручную. Для восстановления вводите исходный рисунок, не генерируйте новый.</p>
+			</div>
+			<p id="mobileHint" class="mobile-hint">Масштаб меняется кнопками ＋ и −. Карандаш — рисовать, ладонь — перемещать.</p>
+			<div class="map-frame">
+				<div class="map-shell">
+					<div class="map">
+						<canvas id="grid" width="1536" height="768" tabindex="0" role="application" aria-label="Сетка 64 на 32. Стрелки перемещают курсор, Enter выбирает точку."></canvas>
+					</div>
+				</div>
+				<div class="mobile-controls">
+					<div class="mobile-mode" role="group" aria-label="Режим карты">
+						<button id="drawMode" type="button" aria-pressed="false" aria-label="Рисовать" title="Рисовать">
+							<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4 20 1.2-5.2L16.8 3.2a2.3 2.3 0 0 1 3.3 3.3L8.5 18.1 4 20Z"></path><path d="m14.8 5.2 3.3 3.3M5.2 14.8l3.3 3.3"></path>
+							</svg>
+						</button>
+						<button id="moveMode" type="button" aria-pressed="true" aria-label="Перемещать" title="Перемещать">
+							<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 12V5a1.5 1.5 0 0 1 3 0v6M11 9V3a1.5 1.5 0 0 1 3 0v8M14 9V5a1.5 1.5 0 0 1 3 0v7M17 10V8a1.5 1.5 0 0 1 3 0v7c0 4-2.8 7-6.5 7h-1c-2.3 0-4-1.3-5.2-3.1L3.6 13.5a1.7 1.7 0 0 1 2.7-2L8 14"></path>
+							</svg>
+						</button>
+					</div>
+					<div class="mobile-zoom" role="group" aria-label="Масштаб карты">
+						<button id="zoomOut" type="button" aria-label="Уменьшить карту">−</button>
+						<output id="zoomLevel" aria-live="polite">×1</output>
+						<button id="zoomIn" type="button" aria-label="Увеличить карту">+</button>
+						<button id="fitMap" type="button" aria-label="Вся карта" title="Вся карта">⛶</button>
+					</div>
+				</div>
+			</div>
+			<div class="map-download">
+				<button id="downloadMap" type="button" disabled>Скачать карту · PNG</button>
+			</div>
+		</section>
+<aside class="panel right">
+			<div class="result-heading">
+				<div>
+					<h2>Сид-фраза</h2>
+				</div>
+				<div class="result-actions">
+					<button class="secondary" id="reveal" type="button" aria-controls="words" disabled>Показать слова</button>
+					<button id="copy" aria-live="polite" type="button" class="primary" disabled>Скопировать фразу</button>
+				</div>
+			</div>
+			<div id="words" class="wordlist">
+			</div>
+			<div class="copy-feedback">
+				<div id="copyStatus" class="copy-status" role="status" aria-live="polite">
+				</div>
+				<button id="manualCopy" type="button" hidden>Выделить фразу</button>
+			</div>
+			<div id="copyPanel" class="copy-panel" hidden>
+				<label for="copyText">Фраза для копирования</label>
+				<textarea id="copyText" readonly rows="3" autocomplete="off" spellcheck="false" aria-describedby="copyHelp"></textarea>
+				<p id="copyHelp">Нажмите ⌘C или Ctrl+C. На телефоне удерживайте выделенный текст и выберите «Копировать».</p>
+			</div>
+			<div class="result-meta">
+				<p class="hint">Последнее слово вычисляется автоматически.</p>
+			</div>
+		</aside>
+	</div>

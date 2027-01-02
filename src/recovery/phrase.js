@@ -1,0 +1,1 @@
+function phraseText(){if(!verifyMapPassword()||!mapping||selected.length!==count-1)return null;const indices=complete(orderedSelected().map(i=>mapping[i]),count);return validate(indices)?indices.map(i=>WORDS[i]).join(' '):null;}

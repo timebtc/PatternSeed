@@ -1,0 +1,16 @@
+{
+  "declaredVersions": {
+    "@scure/bip39": "2.0.1",
+    "@scure/base": "2.0.0",
+    "@noble/hashes": "2.0.1",
+    "hash-wasm": "4.12.0"
+  },
+  "sha256": {
+    "src/crypto/english.txt": "2f5eed53a4727b4bf8880d8f3f199efc90e58503646d9ff8eff3a2ed3b24dbda",
+    "src/crypto/vendor/NOTICES.txt": "b23130250454eec8ebcb65cb0f8129d9f0d3af8343a4fadcbd70e2ef000adfd2",
+    "src/crypto/vendor/argon2.wasm": "83b5829d20b4312aca1a56819f95eef20492e058c70f282c9ed6929f579b20ed",
+    "src/crypto/vendor/bip39.bundle.js": "cf9847f971e00c666a36b4e16be6876d281c37a5d48a1001d12a0b3fff31b7b4",
+    "src/crypto/vendor/blake2b.wasm": "b478c0d889d97d7a8db4d10501457ad78dd406d02dcb4c892c0d844805ef05bb",
+    "src/crypto/vendor/hash-wasm.bundle.js": "4339a1eba03e09791113102a05e68d55b68e2be182ba156e7209373b80e00174"
+  }
+}

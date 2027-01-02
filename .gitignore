@@ -1,0 +1,10 @@
+node_modules/
+coverage/
+*.log
+*.tmp
+*.zip
+.DS_Store
+.env
+.env.*
+# Avoid accidentally adding exported patterns to Git.
+PatternSeed-map*.png

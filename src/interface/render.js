@@ -12,7 +12,7 @@ function render({visibilityOnly=false}={}){
  $('words').replaceChildren();
  for(let i=0;i<count;i++){
   const item=document.createElement('div');
-  item.className='word'+(i===count-1?' auto':'');
+  item.className='word';
   const number=document.createElement('em');
   number.setAttribute('data-number',String(i+1).padStart(2,'0'));
   number.setAttribute('aria-hidden','true');

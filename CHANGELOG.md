@@ -1,5 +1,14 @@
 # PatternSeed · Changelog / История изменений
 
+## 2027-01-02 · Word styling / Оформление слов
+
+- The final word uses the same text, background and border colors as the other words for all three phrase lengths.
+- Во фразах из 12, 18 и 24 слов последняя карточка выглядит так же, как остальные. Расчёт последнего слова и нумерация не изменились.
+
+| HTML | SHA-256 |
+| --- | --- |
+| `PatternSeed.html` · 189,377 bytes | `d35409bc8fbb8e388d3223dd4c5bb666f3db51d85b989e91ed999325f0a5ab07` |
+
 ## 2027-01-02
 
 [Previous public snapshot / Предыдущая версия](https://github.com/timebtc/PatternSeed/tree/1599b7f54fcbdfa087996b01fbba6686f47fe6d2)

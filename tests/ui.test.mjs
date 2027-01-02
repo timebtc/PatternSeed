@@ -195,12 +195,14 @@ for(const size of [12,18,24]){
   app.draw(1,size-2);
   const masked=Array(size).fill('••••');
   assert.deepEqual(wordLabels(app),masked);
+  assert.ok(app.el('words').children.every(item=>item.className==='word'));
   assert.equal(button.disabled,false);
   const phrase=app.run('phraseText()');
   app.el('langru').onclick();
   assert.equal(button.textContent,'Показать слова');
   button.onclick();
   assert.equal(wordLabels(app).join(' '),phrase);
+  assert.ok(app.el('words').children.every(item=>item.className==='word'));
   assert.equal(button.textContent,'Скрыть слова');
   button.onclick();
   assert.deepEqual(wordLabels(app),masked);
